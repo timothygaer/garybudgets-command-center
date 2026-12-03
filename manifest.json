@@ -6086,6 +6086,135 @@
       "posted_at": "2026-11-24T23:08:59+00:00",
       "instagram_url": "https://www.instagram.com/reel/DgJFtmkFMb5/",
       "instagram_media_id": "18023655968728430"
+    },
+    {
+      "id": "scout-1796318746902-1",
+      "title": "Annecy Winner ‘The Violinist’ Takes Two Asian Academy Creative Awards, Including Best Feature Film, as Japan Tops Tally",
+      "source_title": "Annecy Winner ‘The Violinist’ Takes Two Asian Academy Creative Awards, Including Best Feature Film, as Japan Tops Tally",
+      "pillar": "Industry Watch",
+      "slug": "Post_annecy-winner-the-violinist-takes-two-asian-academy-creative",
+      "slide_count": 6,
+      "build_type": "both",
+      "original_schedule": null,
+      "proposed_schedule": null,
+      "caption": "Festival & awards: Annecy Winner ‘The Violinist’ Takes Two Asian Academy Creative Awards, Including Best Feature Film, as Japan Tops Tally\n\nAnimated epic “The Violinist” won best feature film and best animation at the Asian Academy Creative Awards on Thursday, giving Singapore a coveted win in the feature category…\n\nThe filmmaker's read: what the festival run signals for the film.\n\nWhy it's on the list: carries a clear current film-news angle; corroborated by 3 independent sources; published 1h ago; Variety is a trade source.\n\nWhat's your take — does this change anything for the films you're working on? Drop it in the comments.\n\nFollow @garyfilmbudgets for daily film industry news.",
+      "hashtags": "#FilmFestival #FilmNews #IndieFilm #Filmmaking #FilmIndustry",
+      "slides": [
+        {
+          "slide": 1,
+          "heading": "Hook",
+          "prompt_summary": "Hook slide — the story in one line: \"Festival & awards: Annecy Winner ‘The Violinist’ Takes Two Asian Academy Creative Awards, Including Best Feature Film, as Japan Tops Tally\". Large, plain, instantly readable on a phone."
+        },
+        {
+          "slide": 2,
+          "heading": "What happened",
+          "prompt_summary": "Report the news in two or three plain sentences: Animated epic “The Violinist” won best feature film and best animation at the Asian Academy Creative Awards on Thursday, giving Singapore a coveted win in the feature category… Cover who, what and when. No speculation."
+        },
+        {
+          "slide": 3,
+          "heading": "The detail",
+          "prompt_summary": "Zoom in on the specifics of Annecy Winner ‘The Violinist’ Takes Two Asian Academy: the names, numbers, dates or terms a film professional would actually want."
+        },
+        {
+          "slide": 4,
+          "heading": "Why it matters",
+          "prompt_summary": "Explain what this signals for people who make films, using Annecy Winner ‘The Violinist’ Takes Two Asian Academy as the example. Concrete, not abstract — name the practical consequence."
+        },
+        {
+          "slide": 5,
+          "heading": "What to watch",
+          "prompt_summary": "Say what happens next with Annecy Winner ‘The Violinist’ Takes Two Asian Academy and what to keep an eye on. Forward-looking and specific."
+        },
+        {
+          "slide": 6,
+          "heading": "CTA",
+          "prompt_summary": "Close with the Gary Budgets call to action: follow @garyfilmbudgets for daily film industry news."
+        }
+      ],
+      "status": "ready",
+      "has_images": false,
+      "image_file_names": [
+        "1.png",
+        "2.png",
+        "3.png",
+        "4.png",
+        "5.png",
+        "6.png"
+      ],
+      "image_urls": [],
+      "created_at": "2026-12-03T17:25:46.902Z",
+      "source": "Topic Scout",
+      "suggestion": "Animated epic “The Violinist” won best feature film and best animation at the Asian Academy Creative Awards on Thursday, giving Singapore a coveted win in the feature category, though Japan topped the overall tally with eight wins after the night’s final prize went to a tie-breaker. “Thank you to the jury members for recognizing animation […]",
+      "source_name": "Variety",
+      "hook": "Festival & awards: Annecy Winner ‘The Violinist’ Takes Two Asian Academy Creative Awards, Including Best Feature Film, as Japan Tops Tally",
+      "confidence_reason": "carries a clear current film-news angle; corroborated by 3 independent sources; published 1h ago; Variety is a trade source.",
+      "evidence_url": "https://variety.com/2026/tv/awards/annecy-winner-the-violinist-asian-academy-creative-awards-1236964323/",
+      "duplicate_note": "No close match in the existing-post corpus."
+    },
+    {
+      "id": "scout-1796318746902-1-reel",
+      "title": "Annecy Winner ‘The Violinist’ Takes Two Asian Academy Creative Awards, Including Best Feature Film, as Japan Tops Tally (Reel)",
+      "source_title": "Annecy Winner ‘The Violinist’ Takes Two Asian Academy Creative Awards, Including Best Feature Film, as Japan Tops Tally",
+      "pillar": "Industry Watch",
+      "slug": "Reel_annecy-winner-the-violinist-takes-two-asian-academy-creative",
+      "slide_count": 6,
+      "build_type": "reel",
+      "original_schedule": null,
+      "proposed_schedule": null,
+      "caption": "REEL: Festival & awards: Annecy Winner ‘The Violinist’ Takes Two Asian Academy Creative Awards, Including Best Feature Film, as Japan Tops Tally\n\nAnimated epic “The Violinist” won best feature film and best animation at the Asian Academy Creative Awards on Thursday, giving Singapore a coveted win in the feature category…\n\nThe filmmaker's read: what the festival run signals for the film.\n\nWhy it's on the list: carries a clear current film-news angle; corroborated by 3 independent sources; published 1h ago; Variety is a trade source.\n\nWhat's your take — does this change anything for the films you're working on? Drop it in the comments.\n\nFollow @garyfilmbudgets for daily film industry news.",
+      "hashtags": "#FilmFestival #FilmNews #IndieFilm #Filmmaking #FilmIndustry",
+      "slides": [
+        {
+          "slide": 1,
+          "heading": "Hook",
+          "prompt_summary": "Hook slide — the story in one line: \"Festival & awards: Annecy Winner ‘The Violinist’ Takes Two Asian Academy Creative Awards, Including Best Feature Film, as Japan Tops Tally\". Large, plain, instantly readable on a phone."
+        },
+        {
+          "slide": 2,
+          "heading": "What happened",
+          "prompt_summary": "Report the news in two or three plain sentences: Animated epic “The Violinist” won best feature film and best animation at the Asian Academy Creative Awards on Thursday, giving Singapore a coveted win in the feature category… Cover who, what and when. No speculation."
+        },
+        {
+          "slide": 3,
+          "heading": "The detail",
+          "prompt_summary": "Zoom in on the specifics of Annecy Winner ‘The Violinist’ Takes Two Asian Academy: the names, numbers, dates or terms a film professional would actually want."
+        },
+        {
+          "slide": 4,
+          "heading": "Why it matters",
+          "prompt_summary": "Explain what this signals for people who make films, using Annecy Winner ‘The Violinist’ Takes Two Asian Academy as the example. Concrete, not abstract — name the practical consequence."
+        },
+        {
+          "slide": 5,
+          "heading": "What to watch",
+          "prompt_summary": "Say what happens next with Annecy Winner ‘The Violinist’ Takes Two Asian Academy and what to keep an eye on. Forward-looking and specific."
+        },
+        {
+          "slide": 6,
+          "heading": "CTA",
+          "prompt_summary": "Close with the Gary Budgets call to action: follow @garyfilmbudgets for daily film industry news."
+        }
+      ],
+      "status": "ready",
+      "has_images": false,
+      "image_file_names": [
+        "1.png",
+        "2.png",
+        "3.png",
+        "4.png",
+        "5.png",
+        "6.png"
+      ],
+      "created_at": "2026-12-03T17:25:46.902Z",
+      "source": "Topic Scout",
+      "suggestion": "Animated epic “The Violinist” won best feature film and best animation at the Asian Academy Creative Awards on Thursday, giving Singapore a coveted win in the feature category, though Japan topped the overall tally with eight wins after the night’s final prize went to a tie-breaker. “Thank you to the jury members for recognizing animation […]",
+      "source_name": "Variety",
+      "hook": "Festival & awards: Annecy Winner ‘The Violinist’ Takes Two Asian Academy Creative Awards, Including Best Feature Film, as Japan Tops Tally",
+      "confidence_reason": "carries a clear current film-news angle; corroborated by 3 independent sources; published 1h ago; Variety is a trade source.",
+      "evidence_url": "https://variety.com/2026/tv/awards/annecy-winner-the-violinist-asian-academy-creative-awards-1236964323/",
+      "duplicate_note": "No close match in the existing-post corpus.",
+      "video_url": null,
+      "cover_url": null
     }
   ],
   "updated_at": "2026-10-13T05:01:44.519523Z"
