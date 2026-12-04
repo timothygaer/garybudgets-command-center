@@ -6342,7 +6342,7 @@
       "slide_count": 6,
       "build_type": "reel",
       "original_schedule": null,
-      "proposed_schedule": null,
+      "proposed_schedule": "Mon, Dec 7 · 6:00 PM PT",
       "caption": "REEL: Florida TaxWatch Releases Report on Bringing Back Film Incentives to Florida Florida Leaves $2 Billion in Production and Hundreds of Thousands in Jobs on Cutting-Room Floor\n\nFlorida TaxWatch Releases Report on Bringing Back Film Incentives to Florida Florida Leaves $2 Billion in Production and Hundreds of Thousands in Jobs on Cutting-Room Floor Florida TaxWatch\n\nThe filmmaker's read: what it means for the money side of the business.\n\nWhy it's on the list: carries a clear current film-news angle; corroborated by 6 independent sources; published 2d ago; News: film industry is a trade source.\n\nWhat's your take — does this change anything for the films you're working on? Drop it in the comments.\n\nFollow @garyfilmbudgets for daily film industry news.",
       "hashtags": "#FilmFinance #FilmNews #IndieFilm #FilmBudgeting #FilmIndustry",
       "slides": [
@@ -6377,7 +6377,7 @@
           "prompt_summary": "Close with the Gary Budgets call to action: follow @garyfilmbudgets for daily film industry news."
         }
       ],
-      "status": "ready",
+      "status": "approved",
       "has_images": true,
       "image_file_names": [
         "1.png",
@@ -6399,7 +6399,13 @@
       "cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-florida-tax-watch.jpg",
       "has_reel_video": true,
       "reel_video_url": "https://garybudgets-command-center.vercel.app/reels/reel-florida-tax-watch.mp4",
-      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-florida-tax-watch-cover.jpg"
+      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-florida-tax-watch-cover.jpg",
+      "approved_at": "2026-12-04T16:28:21.487Z",
+      "stuck": false,
+      "skipped": false,
+      "image_urls": [
+        "https://garybudgets-command-center.vercel.app/reels/reel-florida-tax-watch.jpg"
+      ]
     },
     {
       "id": "scout-1796365097446-2",
