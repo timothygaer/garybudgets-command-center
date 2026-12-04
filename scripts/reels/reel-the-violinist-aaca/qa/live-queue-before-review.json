@@ -1,0 +1,20 @@
+[
+  {
+    "id": "scout-1796318746902-1",
+    "status": "ready",
+    "has_images": false,
+    "video_url": null,
+    "cover_url": null,
+    "proposed_schedule": null,
+    "approved_at": null
+  },
+  {
+    "id": "scout-1796318746902-1-reel",
+    "status": "ready",
+    "has_images": false,
+    "video_url": null,
+    "cover_url": null,
+    "proposed_schedule": null,
+    "approved_at": null
+  }
+]

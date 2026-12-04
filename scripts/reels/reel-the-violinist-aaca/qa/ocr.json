@@ -1,0 +1,190 @@
+[
+  {
+    "kind": "carousel",
+    "scene": 1,
+    "file": "public/images/scout-1796318746902-1/1.png",
+    "recognized": [
+      "ANIMATION TAKES",
+      "THE TOP PRIZE",
+      "\u2022 According to Variety",
+      "\u2022 The Violinist won Best Feature Film",
+      "and Best Animation at the Asian",
+      "Academy Creative Awards."
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "65b294fafe5b4d7caed685e55c4044222d1d71acab8a2c0e5f857459404a9dd4"
+  },
+  {
+    "kind": "carousel",
+    "scene": 2,
+    "file": "public/images/scout-1796318746902-1/2.png",
+    "recognized": [
+      "TWO WINS.",
+      "ONE FILM.",
+      "According to Variety",
+      "\u2022 Best Feature Film",
+      "\u2022 Best Animation",
+      "\u2022 A win representing Singapore"
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "2a959fcaae054a0d8d538f552ff8c6a11024c74cd0ba1a8cc003353af23b53a0"
+  },
+  {
+    "kind": "carousel",
+    "scene": 3,
+    "file": "public/images/scout-1796318746902-1/3.png",
+    "recognized": [
+      "READ THE RESULT",
+      "PRECISELY",
+      "According to Variety",
+      "\u2022 These are Asian Academy",
+      "Creative Awards wins.",
+      "\u2022 Feature film and animation",
+      "are separate categories.",
+      "\u2022 Neither award reports",
+      "a production budget."
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "0a6cb699f07cc11956730b2a43cc7ba48d0b04c320b79f109cbeea27bcdad784"
+  },
+  {
+    "kind": "carousel",
+    "scene": 4,
+    "file": "public/images/scout-1796318746902-1/4.png",
+    "recognized": [
+      "DO NOT BUDGET",
+      "FROM A TROPHY",
+      "Producer checklist",
+      "\u2022 Do not assume an award means profit.",
+      "\u2022 Separate confirmed financing from",
+      "hoped-for sales.",
+      "\u2022 Keep awards-campaign costs visible."
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "0b5abea1c51945ddc97fc9472898db94df87ff13df7bd1a958a0c98db0ea1047"
+  },
+  {
+    "kind": "carousel",
+    "scene": 5,
+    "file": "public/images/scout-1796318746902-1/5.png",
+    "recognized": [
+      "TURN THE NEWS",
+      "INTO A CHECKLIST",
+      "For your next animated project",
+      "\u2022 Map development, animation",
+      "and post separately.",
+      "\u2022 Reserve time and money",
+      "for revisions.",
+      "\u2022 Track delivery and festival costs."
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "37ca85acc3e67eebfc7db41c107a50a6874b7444cf95feafa54b1ce38f674dd6"
+  },
+  {
+    "kind": "carousel",
+    "scene": 6,
+    "file": "public/images/scout-1796318746902-1/6.png",
+    "recognized": [
+      "BUILD THE PLAN.",
+      "NOT THE HYPE.",
+      "\u2022 Save this producer checklist.",
+      "\u2022 Join the Gary Budgets beta waitlist.",
+      "garybudgets.com"
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "ed8135b0a4c57945d94b907d125a568c35865f3d5eb4bb7bae2ca1b726a39eb3"
+  },
+  {
+    "kind": "reel",
+    "scene": 1,
+    "file": "public/reels/frames/reel-the-violinist-aaca/01.png",
+    "recognized": [
+      "According to Variety",
+      "THE VIOLINIST",
+      "WINS TWO",
+      "Best Feature Film + Best Animation.",
+      "Asian Academy Creative Awards."
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "cd2a311aab1a84e7ed5fbe726efbcd783456263400df93a4c237b5855c3de06d"
+  },
+  {
+    "kind": "reel",
+    "scene": 2,
+    "file": "public/reels/frames/reel-the-violinist-aaca/02.png",
+    "recognized": [
+      "According to Variety",
+      "A FEATURE",
+      "FILM WIN",
+      "The animated film represented Singapore."
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "b4828817af6620e797bae64f76aebd52cda4621499445476c21c94033bf50ccd"
+  },
+  {
+    "kind": "reel",
+    "scene": 3,
+    "file": "public/reels/frames/reel-the-violinist-aaca/03.png",
+    "recognized": [
+      "Producer takeaway",
+      "AWARDS ARE NOT",
+      "A BUDGET",
+      "Do not infer profit or production costs from",
+      "a trophy."
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "2664bf7cbe6415355c22ceee4e0d47d10fc452835ae2905b708cbfddfc10a5dd"
+  },
+  {
+    "kind": "reel",
+    "scene": 4,
+    "file": "public/reels/frames/reel-the-violinist-aaca/04.png",
+    "recognized": [
+      "Planning checklist",
+      "PLAN THE",
+      "FULL PIPELINE",
+      "Development. Animation. Post. Delivery."
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "10ec474284033f51dc28f911c703db8492e233df1934b56c2022dde39a8d86c8"
+  },
+  {
+    "kind": "reel",
+    "scene": 5,
+    "file": "public/reels/frames/reel-the-violinist-aaca/05.png",
+    "recognized": [
+      "Planning checklist",
+      "LEAVE ROOM",
+      "FOR REVISIONS",
+      "Separate confirmed financing from",
+      "hoped-for sales."
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "b31f586574e02285ef354369b496325a7eb73271b14dfc4c228a112b0e5b8fea"
+  },
+  {
+    "kind": "reel",
+    "scene": 6,
+    "file": "public/reels/frames/reel-the-violinist-aaca/06.png",
+    "recognized": [
+      "Your next project",
+      "SAVE THIS",
+      "Join the Gary Budgets beta waitlist.",
+      "garybudgets.com"
+    ],
+    "missing": [],
+    "passed": true,
+    "sha256": "c0e0e427f024a931ea9b262b817637a65e90bd915c0eea029473c54a43024bc5"
+  }
+]

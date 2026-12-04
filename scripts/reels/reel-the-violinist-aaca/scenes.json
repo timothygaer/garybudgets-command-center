@@ -1,0 +1,57 @@
+{
+  "scenes": [
+    {
+      "bg": "01.jpg",
+      "kicker": "According to Variety",
+      "headline": [
+        "THE VIOLINIST",
+        "WINS TWO"
+      ],
+      "lede": "Best Feature Film + Best Animation.\nAsian Academy Creative Awards."
+    },
+    {
+      "bg": "02.jpg",
+      "kicker": "According to Variety",
+      "headline": [
+        "A FEATURE",
+        "FILM WIN"
+      ],
+      "lede": "The animated film represented Singapore."
+    },
+    {
+      "bg": "03.jpg",
+      "kicker": "Producer takeaway",
+      "headline": [
+        "AWARDS ARE NOT",
+        "A BUDGET"
+      ],
+      "lede": "Do not infer profit or production costs from a trophy."
+    },
+    {
+      "bg": "04.jpg",
+      "kicker": "Planning checklist",
+      "headline": [
+        "PLAN THE",
+        "FULL PIPELINE"
+      ],
+      "lede": "Development. Animation. Post. Delivery."
+    },
+    {
+      "bg": "05.jpg",
+      "kicker": "Planning checklist",
+      "headline": [
+        "LEAVE ROOM",
+        "FOR REVISIONS"
+      ],
+      "lede": "Separate confirmed financing from hoped-for sales."
+    },
+    {
+      "bg": "06.jpg",
+      "kicker": "Your next project",
+      "headline": [
+        "SAVE THIS"
+      ],
+      "lede": "Join the Gary Budgets beta waitlist.\ngarybudgets.com"
+    }
+  ]
+}

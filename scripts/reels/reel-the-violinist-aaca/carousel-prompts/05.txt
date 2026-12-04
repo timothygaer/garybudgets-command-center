@@ -1,0 +1,9 @@
+Create ONE polished Instagram carousel slide, vertical 1080x1350, exact 4:5 aspect ratio, for Gary Budgets. Cinematic dark film-production editorial, strong hierarchy, large off-white typography, restrained deep red accents. Real photographic scene, asymmetric framing, Kodak 500T grain, practical light, shot on a 50mm lens. VISUAL SUBJECT: a cluttered animation studio workbench, rolled blank paper and charcoal pencils, window light from left. Keep the photographic subject visible, text readable over dark negative space. Main text inside generous 85px margins. No slide numbers, counters, top metadata, logos, fake UI, extra words or slogans. No website except the exact URL if supplied below. Sentence-case bullets, bold all-caps headline. Do not draw an award trophy or imply this is an actual film still. Render ALL of the following exact text clearly, with no additions:
+EXACT TEXT:
+TURN THE NEWS
+INTO A CHECKLIST
+
+For your next animated project
+• Map development, animation and post separately.
+• Reserve time and money for revisions.
+• Track delivery and festival costs.

@@ -1,0 +1,128 @@
+[
+  {
+    "scene": 1,
+    "text_bbox": [
+      110,
+      706,
+      892,
+      1165
+    ],
+    "safe_band": [
+      60,
+      240,
+      1020,
+      1632
+    ],
+    "minimum_inset": 50,
+    "font_headline": 94,
+    "font_body": 44,
+    "font_attribution": 36,
+    "contrast_samples": 2278,
+    "contrast_min": 15.672283440170176
+  },
+  {
+    "scene": 2,
+    "text_bbox": [
+      110,
+      736,
+      937,
+      1135
+    ],
+    "safe_band": [
+      60,
+      240,
+      1020,
+      1632
+    ],
+    "minimum_inset": 50,
+    "font_headline": 94,
+    "font_body": 44,
+    "font_attribution": 36,
+    "contrast_samples": 1748,
+    "contrast_min": 16.40374974978346
+  },
+  {
+    "scene": 3,
+    "text_bbox": [
+      110,
+      717,
+      961,
+      1154
+    ],
+    "safe_band": [
+      60,
+      240,
+      1020,
+      1632
+    ],
+    "minimum_inset": 50,
+    "font_headline": 84,
+    "font_body": 44,
+    "font_attribution": 36,
+    "contrast_samples": 2034,
+    "contrast_min": 10.964586205296497
+  },
+  {
+    "scene": 4,
+    "text_bbox": [
+      110,
+      736,
+      898,
+      1135
+    ],
+    "safe_band": [
+      60,
+      240,
+      1020,
+      1632
+    ],
+    "minimum_inset": 50,
+    "font_headline": 94,
+    "font_body": 44,
+    "font_attribution": 36,
+    "contrast_samples": 1938,
+    "contrast_min": 16.375710053088397
+  },
+  {
+    "scene": 5,
+    "text_bbox": [
+      110,
+      706,
+      932,
+      1165
+    ],
+    "safe_band": [
+      60,
+      240,
+      1020,
+      1632
+    ],
+    "minimum_inset": 50,
+    "font_headline": 94,
+    "font_body": 44,
+    "font_attribution": 36,
+    "contrast_samples": 2402,
+    "contrast_min": 12.552442210226816
+  },
+  {
+    "scene": 6,
+    "text_bbox": [
+      110,
+      759,
+      806,
+      1113
+    ],
+    "safe_band": [
+      60,
+      240,
+      1020,
+      1632
+    ],
+    "minimum_inset": 50,
+    "font_headline": 94,
+    "font_body": 44,
+    "font_attribution": 36,
+    "contrast_samples": 1179,
+    "contrast_min": 12.998394521805695
+  }
+]

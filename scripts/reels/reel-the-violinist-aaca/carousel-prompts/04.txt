@@ -1,0 +1,9 @@
+Create ONE polished Instagram carousel slide, vertical 1080x1350, exact 4:5 aspect ratio, for Gary Budgets. Cinematic dark film-production editorial, strong hierarchy, large off-white typography, restrained deep red accents. Real photographic scene, asymmetric framing, Kodak 500T grain, practical light, shot on a 50mm lens. VISUAL SUBJECT: production desk with closed unmarked ledger, calculator with no visible display, pencil and coffee stains. Keep the photographic subject visible, text readable over dark negative space. Main text inside generous 85px margins. No slide numbers, counters, top metadata, logos, fake UI, extra words or slogans. No website except the exact URL if supplied below. Sentence-case bullets, bold all-caps headline. Do not draw an award trophy or imply this is an actual film still. Render ALL of the following exact text clearly, with no additions:
+EXACT TEXT:
+DO NOT BUDGET
+FROM A TROPHY
+
+Producer checklist
+• Do not assume an award means profit.
+• Separate confirmed financing from hoped-for sales.
+• Keep awards-campaign costs visible.

@@ -1,0 +1,50 @@
+{
+  "path": "/Users/dit/workspace/garybudgets-command-center/public/reels/reel-the-violinist-aaca.mp4",
+  "passed": true,
+  "checks": {
+    "file_exists": {
+      "ok": true,
+      "detail": "/Users/dit/workspace/garybudgets-command-center/public/reels/reel-the-violinist-aaca.mp4"
+    },
+    "size": {
+      "ok": true,
+      "detail": "4.5MB"
+    },
+    "faststart": {
+      "ok": true,
+      "detail": "moov at 0.0% (must be < 5%)"
+    },
+    "resolution": {
+      "ok": true,
+      "detail": "1080x1920 (need 1080x1920)"
+    },
+    "codec": {
+      "ok": true,
+      "detail": "video codec h264 (need h264)"
+    },
+    "pix_fmt": {
+      "ok": true,
+      "detail": "pix_fmt yuvj420p (need one of ['yuv420p', 'yuvj420p'])"
+    },
+    "audio": {
+      "ok": true,
+      "detail": "audio codec aac (need aac)"
+    },
+    "duration": {
+      "ok": true,
+      "detail": "30.0s (must be <= 90s)"
+    },
+    "cover_file_exists": {
+      "ok": true,
+      "detail": "/Users/dit/workspace/garybudgets-command-center/public/reels/reel-the-violinist-aaca-cover.jpg"
+    },
+    "cover_format": {
+      "ok": true,
+      "detail": "JPEG (must be JPEG)"
+    },
+    "cover_resolution": {
+      "ok": true,
+      "detail": "1080x1920 (need >= 1080x1920 9:16)"
+    }
+  }
+}
