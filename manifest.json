@@ -6166,7 +6166,7 @@
       "approved_at": null,
       "approved_by": null,
       "media_type": "carousel",
-      "images_built_at": "2026-12-04T05:28:38.814051+00:00",
+      "images_built_at": "2026-12-04T05:29:33.821872+00:00",
       "image_file_ids": [],
       "video_url": null,
       "cover_url": null
@@ -6222,7 +6222,7 @@
         }
       ],
       "status": "ready",
-      "has_images": false,
+      "has_images": true,
       "image_file_names": [],
       "created_at": "2026-12-03T17:25:46.902Z",
       "source": "Topic Scout",
@@ -6237,7 +6237,7 @@
       "approved_at": null,
       "approved_by": null,
       "media_type": "reel",
-      "images_built_at": "2026-12-04T05:28:38.915944+00:00",
+      "images_built_at": "2026-12-04T05:29:33.823325+00:00",
       "image_urls": [],
       "image_file_ids": []
     }
