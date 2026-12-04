@@ -1,40 +1,42 @@
 {
   "slug": "reel-florida-tax-watch",
-  "title": "Florida TaxWatch: $2B lost by killing film credits",
+  "title": "Florida TaxWatch: Film Tax Credits Analysis",
   "music": "public/reels/audio/bed-skydance-merger-the-office.mp3",
   "music_volume": 0.34,
   "out_video": "public/reels/reel-florida-tax-watch.mp4",
   "out_montage": "public/reels/reel-florida-tax-watch-montage.jpg",
   "scenes": [
     {
-      "img": "public/reels/bg/reel-florida-tax-watch/00.jpg",
+      "img": "public/reels/bg/reel-florida-tax-watch-padded/00.jpg",
       "duration": 5.0,
       "motion": "zoom_in"
     },
     {
-      "img": "public/reels/bg/reel-florida-tax-watch/01.jpg",
+      "img": "public/reels/bg/reel-florida-tax-watch-padded/01.jpg",
       "duration": 5.0,
       "motion": "zoom_in"
     },
     {
-      "img": "public/reels/bg/reel-florida-tax-watch/02.jpg",
+      "img": "public/reels/bg/reel-florida-tax-watch-padded/02.jpg",
       "duration": 5.0,
       "motion": "zoom_in"
     },
     {
-      "img": "public/reels/bg/reel-florida-tax-watch/03.jpg",
+      "img": "public/reels/bg/reel-florida-tax-watch-padded/03.jpg",
       "duration": 5.0,
       "motion": "zoom_in"
     },
     {
-      "img": "public/reels/bg/reel-florida-tax-watch/04.jpg",
+      "img": "public/reels/bg/reel-florida-tax-watch-padded/04.jpg",
       "duration": 5.0,
       "motion": "zoom_in"
     },
     {
-      "img": "public/reels/bg/reel-florida-tax-watch/05.jpg",
+      "img": "public/reels/bg/reel-florida-tax-watch-padded/05.jpg",
       "duration": 5.0,
       "motion": "zoom_in"
     }
-  ]
+  ],
+  "video_url": "/reels/reel-florida-tax-watch.mp4",
+  "cover_url": "/reels/reel-florida-tax-watch-cover.jpg"
 }
