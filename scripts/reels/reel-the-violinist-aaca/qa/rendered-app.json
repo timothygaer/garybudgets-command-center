@@ -1,0 +1,48 @@
+{
+  "titles": [
+    "The Violinist wins two Asian Academy Creative Awards \u2014 according to Variety",
+    "The Violinist wins two Asian Academy Creative Awards \u2014 according to Variety (Reel)"
+  ],
+  "approveButtons": 2,
+  "images": [
+    {
+      "src": "https://garybudgets-command-center.vercel.app/images/scout-1796318746902-1/1.png",
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "src": "https://garybudgets-command-center.vercel.app/images/scout-1796318746902-1/2.png",
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "src": "https://garybudgets-command-center.vercel.app/images/scout-1796318746902-1/3.png",
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "src": "https://garybudgets-command-center.vercel.app/images/scout-1796318746902-1/4.png",
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "src": "https://garybudgets-command-center.vercel.app/images/scout-1796318746902-1/5.png",
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "src": "https://garybudgets-command-center.vercel.app/images/scout-1796318746902-1/6.png",
+      "w": 1080,
+      "h": 1350
+    }
+  ],
+  "videos": [
+    {
+      "src": "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca.mp4",
+      "duration": 30,
+      "ready": 4,
+      "poster": "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca-cover.jpg"
+    }
+  ],
+  "buildQueue": "BUILD QUEUE\n\ud83d\udce6 1\nOpen to AI: Hollywood Is Embracing Artificial Intelligence Tools Despite Doomsday Fears (Reel)\nAwaiting carousel build\n"
+}

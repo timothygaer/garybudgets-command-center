@@ -1,7 +1,7 @@
 # The Violinist — carousel + cinematic reel
 
 ## Review state
-Local build for independent parent QA. **Do not deploy/register until independent visual review passes. Do not approve, publish or assign a schedule.**
+Independent parent QA PASS received. Deployed assets and registered both exact IDs ready for in-app review; see QA.md final delivery and qa/live-assets.json for verification. **Do not approve, publish or assign a schedule.** The original build/deployment procedure below is preserved for reproduction.
 
 - Carousel ID: `scout-1796318746902-1`
 - Reel ID: `scout-1796318746902-1-reel`

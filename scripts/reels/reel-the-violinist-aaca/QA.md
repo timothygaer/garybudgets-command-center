@@ -1,4 +1,15 @@
-# Local build QA — awaiting independent parent review
+# Build QA — independent PASS; deployed ready for user approval
+
+## Final delivery (supersedes historical pending state below)
+Independent fresh-context parent verifier passed all carousel and encoded reel frames, source/caption checks and MP4 gate. Assets deployed successfully at https://garybudgets-command-center-iawa41b0i-gary-budgets1.vercel.app (production alias https://garybudgets-command-center.vercel.app), asset commit d9e2386. Registration commit 91384da389ea7a1edfc27853c3ed29b2c0a911c3 used freshly fetched remote SHA, verified readback and unchanged unrelated posts. No stale local manifest pushed.
+
+`qa/live-assets.json` records all eight exact live URLs, content types, bytes and matching SHA-256 hashes. `qa/registration.json` records exact registered fields; `qa/live-queue-after.json` captures returned live queue. Both posts remain ready with approved_at/approved_by/proposed_schedule/original_schedule explicitly null. Reel has media_type reel, empty image_urls, absolute MP4 + JPEG cover URLs. has_images=true marks the completed review asset in this app's legacy build-queue flag; it does not add carousel URLs to the reel. Separate hashtags field is blank because all five hashtags already exist in each exact caption.
+
+Rendered app verified six 1080x1350 images loaded, both captions/slide headings and Approve & Schedule controls; reel loaded duration 30 / readyState 4 and playback advanced to 1.527707s with no error. Nothing approved or published.
+
+Current approve route inspected unchanged: slots assigned only on approval using PT clock; two daily Mon–Sat slots, no Sunday in normal slot search; prefers lunch for carousel and evening for reel, falling back to the other available slot. No dates reserved by this build.
+
+Build succeeded with existing dependency audit warnings (19 vulnerabilities: 9 moderate, 8 high, 2 critical). Dependency remediation outside scope. Historical initial local QA state follows.
 
 ## PASS: builder checks (not independent approval)
 - Carousel: six true PNG slides, 1080x1350, exact embedded text; individually inspected using vision before next carousel slide generation.
