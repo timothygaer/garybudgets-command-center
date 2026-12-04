@@ -6246,7 +6246,10 @@
       ],
       "image_file_ids": [],
       "stuck": false,
-      "skipped": false
+      "skipped": false,
+      "has_reel_video": true,
+      "reel_video_url": "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca.mp4",
+      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca"
     },
     {
       "id": "scout-1796365097445-1",
@@ -6375,7 +6378,7 @@
         }
       ],
       "status": "ready",
-      "has_images": false,
+      "has_images": true,
       "image_file_names": [
         "1.png",
         "2.png",
@@ -6393,7 +6396,10 @@
       "evidence_url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxQbU9zekFEVWtNcTV2THVtbkd5aHFuZzNfQ2pqV0NWSEE1OTlyTHFScjdBdVRiNlZWMndVUTdmaEN0SGZ0Sk1lQktUYnQzQko2Z3k3RWtMdFZWN3hWVHdBVnY5bTVHcktRaDAwbFR5dXNid3g4b3hpcWFYVzhLcmFaVmpzVE5vQmlYRGVKOGFMd1k1emJodHRySjVYZWZ3UVFJVjZCOFFTNDhDTzREWGE4akJZaUo4c2FqcDdGUVhYdkhrR3RtdENzazB1S19wb3lRelNLX09lTVhIenZ3MHZIdVF5a3dSekVFcS01MUR1TTRKUkNKbjFYeVk1cjNVUmdqRERQWi1TVldBTUxfYW5XR2RiZkZNTHhuWUtWZkFrQ0RicXpuQlk0?oc=5",
       "duplicate_note": "Similar to existing post \u201cFlorida TaxWatch Releases Report on Bringing Back Film Incentives to Florida Florida Leaves $2 Billion in Production and Hundreds of Thousan\u201d (match 92%) but carries a current change/news angle, so it is allowed as a rework.",
       "video_url": null,
-      "cover_url": null
+      "cover_url": null,
+      "has_reel_video": true,
+      "reel_video_url": "https://garybudgets-command-center.vercel.app/reels/reel-florida-tax-watch.mp4",
+      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-florida-tax-watch-cover.jpg"
     },
     {
       "id": "scout-1796365097446-2",
@@ -6522,7 +6528,7 @@
         }
       ],
       "status": "ready",
-      "has_images": false,
+      "has_images": true,
       "image_file_names": [
         "1.png",
         "2.png",
@@ -6540,7 +6546,10 @@
       "evidence_url": "https://variety.com/2026/film/news/house-hearing-hollywood-tax-credit-1236965259/",
       "duplicate_note": "No close match in the existing-post corpus.",
       "video_url": null,
-      "cover_url": null
+      "cover_url": null,
+      "has_reel_video": true,
+      "reel_video_url": "https://garybudgets-command-center.vercel.app/reels/reel-house-tax-credit.mp4",
+      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-house-tax-credit-cover.jpg"
     },
     {
       "id": "scout-1796365097446-3",
@@ -6669,7 +6678,7 @@
         }
       ],
       "status": "ready",
-      "has_images": false,
+      "has_images": true,
       "image_file_names": [
         "1.png",
         "2.png",
@@ -6687,7 +6696,10 @@
       "evidence_url": "https://variety.com/2026/film/news/sundance-institute-new-frontier-2027-lineup-1236964801/",
       "duplicate_note": "Similar to existing post \u201cSundance Institute Announces 2027 New Frontier Projects\u201d (match 100%) but carries a current change/news angle, so it is allowed as a rework.",
       "video_url": null,
-      "cover_url": null
+      "cover_url": null,
+      "has_reel_video": true,
+      "reel_video_url": "https://garybudgets-command-center.vercel.app/reels/reel-sundance-new-frontier.mp4",
+      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-sundance-new-frontier-cover.jpg"
     },
     {
       "id": "scout-1796365097447-4",
@@ -6816,7 +6828,7 @@
         }
       ],
       "status": "ready",
-      "has_images": false,
+      "has_images": true,
       "image_file_names": [
         "1.png",
         "2.png",
@@ -6834,7 +6846,10 @@
       "evidence_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOT3BKTG4xdkY3SUhpa09WNHcwTkFIemJPVFVmMkRUNkp1bXRlcDUycm51dHBqSHU0akE0cU83YjFyT1RnbjFuSFJ2U18zVTdNN1Q4SEZxREg4VkxKMVlFT09MLUtPZzhvMVV5dnZRS1g3M0NBV0ZiTEhqMHpaUTdSc3pmbnV1WFRaUU1YaWltOHFyMlI3enF5Q1NLZ2treEIwWktF?oc=5",
       "duplicate_note": "Similar to existing post \u201cNetflix\u2019s New Releases Coming in December 2026 - The Hollywood Reporter\u201d (match 100%) but carries a current change/news angle, so it is allowed as a rework.",
       "video_url": null,
-      "cover_url": null
+      "cover_url": null,
+      "has_reel_video": true,
+      "reel_video_url": "https://garybudgets-command-center.vercel.app/reels/reel-netflix-cliff-booth.mp4",
+      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-netflix-cliff-booth-cover.jpg"
     },
     {
       "id": "scout-1796365097447-5",
@@ -6963,7 +6978,7 @@
         }
       ],
       "status": "ready",
-      "has_images": false,
+      "has_images": true,
       "image_file_names": [
         "1.png",
         "2.png",
@@ -6981,7 +6996,10 @@
       "evidence_url": "https://www.worldofreel.com/blog/2026/12/3/variety-claims-digger-biggest-box-office-bomb-of-all-time-with-245m-in-losses",
       "duplicate_note": "No close match in the existing-post corpus.",
       "video_url": null,
-      "cover_url": null
+      "cover_url": null,
+      "has_reel_video": true,
+      "reel_video_url": "https://garybudgets-command-center.vercel.app/reels/reel-digger-bomb.mp4",
+      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-digger-bomb-cover.jpg"
     }
   ],
   "updated_at": "2026-12-04T09:58:10.484203+00:00"
