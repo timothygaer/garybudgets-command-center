@@ -199,32 +199,8 @@ def sync_repo_before_publish():
         raise RuntimeError("Repo sync failed before publish: " + (rebase.stderr.strip()[-500:] or str(rebase.returncode)))
 
 
-def parse_schedule(schedule_str):
-    if not schedule_str:
-        return None
-    # Examples: Thu, Jul 2 · 6:00 AM PT ; Mon, Jul 13 · 10:00 AM ET
-    match = re.match(r"\w+,\s+(\w+)\s+(\d+)\s+·\s+(\d+):(\d+)\s+(AM|PM)\s+([A-Z]{2,3})", schedule_str)
-    if not match:
-        return None
-    month = MONTHS.get(match.group(1))
-    if not month:
-        return None
-    day = int(match.group(2))
-    hour = int(match.group(3))
-    minute = int(match.group(4))
-    ampm = match.group(5)
-    tz_label = match.group(6)
-    if ampm == "PM" and hour != 12:
-        hour += 12
-    elif ampm == "AM" and hour == 12:
-        hour = 0
-    year = datetime.now(timezone.utc).year
-    try:
-        from zoneinfo import ZoneInfo
-        tz = ZoneInfo(TZ_MAP.get(tz_label, "America/Los_Angeles"))
-        return datetime(year, month, day, hour, minute, tzinfo=tz)
-    except Exception:
-        return datetime(year, month, day, hour, minute, tzinfo=timezone.utc)
+from gb_schedule import parse_schedule, reel, publish_gate
+from gb_manifest import persist_local_delta
 
 
 def now_utc():
@@ -248,7 +224,7 @@ def select_post(manifest, post_id, force=False, max_catchup_hours=36, retry_wind
         post = next((p for p in posts if p.get("id") == post_id), None)
         if not post:
             fail("Post " + post_id + " not found in manifest")
-        if post.get("media_type") == "reel":
+        if reel(post):
             print("SKIP_REEL: " + post_id + " is a reel — handled by hardened poster (gb_post_reel_standalone.py), not this publisher")
             return None
         if post.get("status") == "posted":
@@ -268,7 +244,7 @@ def select_post(manifest, post_id, force=False, max_catchup_hours=36, retry_wind
     for p in posts:
         if p.get("status") != "approved":
             continue
-        if p.get("media_type") == "reel":
+        if reel(p):
             print("SKIP_REEL: " + p.get("id", "?") + " is a reel — handled by hardened poster (gb_post_reel_standalone.py), not this publisher")
             continue
         if p.get("stuck"):
@@ -488,33 +464,11 @@ def acquire_local_lock(post_id):
 
 
 def _git_commit_push(message):
-    """Commit the current manifest change and push to origin. Generic — used for
-    publish, stuck-marking, and failure-state persistence. Keeps the repo clean so
-    the 15-min retry loop can keep running (a dirty repo would block the next tick)."""
     try:
-        if GH_TOKEN:
-            subprocess.run(
-                ["git", "remote", "set-url", "origin", f"https://timothygaer:{GH_TOKEN}@github.com/timothygaer/garybudgets-command-center.git"],
-                cwd=str(REPO_DIR), capture_output=True, text=True, timeout=15, check=False,
-            )
-        subprocess.run(["git", "add", "manifest.json"], cwd=str(REPO_DIR), capture_output=True, text=True, timeout=15, check=False)
-        commit = subprocess.run(["git", "commit", "-m", message], cwd=str(REPO_DIR), capture_output=True, text=True, timeout=20)
-        if commit.returncode != 0 and "nothing to commit" not in (commit.stdout + commit.stderr).lower():
-            print("GIT_ERROR: commit failed: " + (commit.stderr.strip()[-300:] or str(commit.returncode)))
-            return False
-        push = subprocess.run(["git", "push"], cwd=str(REPO_DIR), capture_output=True, text=True, timeout=45)
-        if push.returncode != 0:
-            print("GIT_ERROR: push failed: " + (push.stderr.strip()[-500:] or str(push.returncode)))
-            return False
-        print("GIT_OK: pushed manifest update")
-        return True
+        return persist_local_delta(REPO_DIR, message)
     except Exception as e:
-        print("GIT_ERROR: " + str(e))
+        print("GIT_ERROR: safe manifest sync failed: " + str(e))
         return False
-    finally:
-        if GH_TOKEN:
-            subprocess.run(["git", "remote", "set-url", "origin", "https://github.com/timothygaer/garybudgets-command-center.git"],
-                           cwd=str(REPO_DIR), capture_output=True, text=True, timeout=5, check=False)
 
 
 def commit_and_push(post_id, post_title):
@@ -655,7 +609,8 @@ def main():
                 print("Creating carousel containers...")
                 container_id = create_carousel_container(assets, caption, token)
             print("Container: " + container_id)
-            media_id = publish_container(container_id, token)
+            with publish_gate(post_id, token, REPO_DIR):
+                media_id = publish_container(container_id, token)
             permalink, timestamp = get_permalink(media_id, token)
         except Exception as e:
             # Record the failed attempt on the post so retry/stuck tracking is durable

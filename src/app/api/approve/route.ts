@@ -6,6 +6,7 @@ import { readFile, writeFile, copyFile } from "fs/promises"
 import { existsSync } from "fs"
 import { join } from "path"
 import { normalizeStatus } from "@/lib/manifest"
+import { nextSchedule, isPosted } from "@/lib/schedule"
 
 const SRC_PATH = join(process.cwd(), "manifest.json")
 const WRITABLE_PATH = "/tmp/gb-manifest.json"
@@ -135,7 +136,7 @@ async function getUsableVideoUrl(post: any): Promise<string> {
  * This is the key piece: approval state goes into the source of truth,
  * so every future Vercel deploy includes it.
  */
-async function writeApprovalToGitHub(postId: string, approvedAt: string, schedule: string | undefined, imageUrls: string[]): Promise<boolean> {
+async function writeApprovalToGitHub(postId: string, approvedAt: string, schedule: string | undefined, imageUrls: string[]): Promise<string | false> {
   const token = process.env.GITHUB_TOKEN
   if (!token) {
     console.log("GitHub persist: no GITHUB_TOKEN set in Vercel env")
@@ -167,8 +168,10 @@ async function writeApprovalToGitHub(postId: string, approvedAt: string, schedul
         return false
       }
 
+      if (isPosted(manifest.posts[idx])) throw new Error("Post is already published")
+      schedule = nextSchedule(manifest.posts, manifest.posts[idx])
       manifest.posts[idx].status = "approved"
-      manifest.posts[idx].approved_at = approvedAt
+      manifest.posts[idx].approved_at = manifest.posts[idx].approved_at || approvedAt
       manifest.posts[idx].stuck = false
       manifest.posts[idx].skipped = false
       if (schedule) manifest.posts[idx].proposed_schedule = schedule
@@ -190,11 +193,11 @@ async function writeApprovalToGitHub(postId: string, approvedAt: string, schedul
 
       if (putResp.ok) {
         console.log(`GitHub persist: ${postId} written (attempt ${attempts + 1})`)
-        return true
+        return schedule!
       }
 
       const errText = await putResp.text()
-      if (putResp.status === 422 && errText.includes("sha")) {
+      if (putResp.status === 409 || (putResp.status === 422 && errText.includes("sha"))) {
         attempts++
         continue
       }
@@ -233,94 +236,7 @@ export async function POST(request: Request) {
     const usableCoverUrl = isReel ? (await getUsableCoverUrl(post, origin)) || usableImageUrls[0] || "" : ""
     let schedule = post.proposed_schedule || post.original_schedule
 
-    // ALWAYS assign the next available slot on approval, in the order posts are
-    // approved. Drafts are no longer baked with a schedule at creation, and even if
-    // a stale schedule exists, approval reassigns it so approval order drives the
-    // calendar.
-    //
-    // Posting times are research-based (Buffer/Sprout/Metricool + Gary Budgets vault
-    // research, June 2026). Peak engagement windows by day — carousels do best at
-    // lunch, reels do best in the evening, Tue/Wed/Thu are the strongest days:
-    //   Mon 12 PM + 6 PM · Tue 12 PM + 6 PM · Wed 12 PM + 7 PM
-    //   Thu 9 AM + 6 PM · Fri 12 PM + 5 PM · Sat 12 PM + 5 PM
-    // (PT). First slot fills in approval order, then the second slot on the same day.
-    {
-      // Vercel runs in UTC but every label written here is PT, so the slot maths
-      // must run on a PT clock. Comparing a UTC "now" against PT slot times was off
-      // by 7-8 hours: it skipped same-day lunch slots it should have used, pushed
-      // posts to tomorrow for no reason, and could assign a time that had already
-      // passed — which the publisher then sees as an overdue post and retries.
-      const nowUtc = new Date()
-      const nowPt = new Date(nowUtc.toLocaleString("en-US", { timeZone: "America/Los_Angeles" }))
-
-      const allSchedules: string[] = manifest.posts
-        .filter((p: any) => p.status === "approved" && (p.proposed_schedule || p.original_schedule))
-        .map((p: any) => String(p.proposed_schedule || p.original_schedule || ""))
-
-      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-
-      // Research-based daily peak slots, in PT (index = getDay(): 0=Sun..6=Sat).
-      // Sundays are skipped. Carousels perform best at lunch, reels in the evening
-      // (Buffer/Sprout/Metricool + the Gary Budgets vault research, June 2026).
-      const DAY_SLOTS: Record<number, { lunch: string; evening: string } | null> = {
-        0: null,                                     // Sun — skip
-        1: { lunch: "12:00 PM", evening: "6:00 PM" }, // Mon
-        2: { lunch: "12:00 PM", evening: "6:00 PM" }, // Tue
-        3: { lunch: "12:00 PM", evening: "7:00 PM" }, // Wed (best day — evening boosted)
-        4: { lunch: "9:00 AM", evening: "6:00 PM" },  // Thu (Buffer's #1 = Thu 9 AM)
-        5: { lunch: "12:00 PM", evening: "5:00 PM" }, // Fri
-        6: { lunch: "12:00 PM", evening: "5:00 PM" }, // Sat
-      }
-
-      // Reels publish best in the evening, carousels at lunch. If the preferred slot
-      // for this post's format is taken or already past, fall back to the other one.
-      const preferred: Array<"lunch" | "evening"> = isReel ? ["evening", "lunch"] : ["lunch", "evening"]
-
-      let slotFound = false
-      for (let days = 0; days < 14 && !slotFound; days++) {
-        const check = new Date(nowPt)
-        check.setDate(check.getDate() + days)
-        const dayOfWeek = check.getDay()
-        const slots = DAY_SLOTS[dayOfWeek]
-        if (!slots) continue // Sun
-
-        const dateStr = `${dayNames[dayOfWeek]}, ${monthNames[check.getMonth()]} ${check.getDate()}`
-
-        // Times already taken on that PT day, matched on the exact date portion so
-        // "Thu, Oct 1" can never be confused with "Thu, Oct 10".
-        const usedTimes = allSchedules.reduce<string[]>((acc, s) => {
-          const [d, t] = s.split("·")
-          if ((d || "").trim() === dateStr && t) acc.push(t.trim().replace(/\s*PT$/, "").trim())
-          return acc
-        }, [])
-
-        for (const key of preferred) {
-          const timeLabel = slots[key]
-          if (usedTimes.includes(timeLabel)) continue
-          const [clock, meridiem] = timeLabel.split(" ")
-          const [h, m] = clock.split(":").map((n: string) => Number(n))
-          const hour24 = meridiem === "PM" ? (h === 12 ? 12 : h + 12) : (h === 12 ? 0 : h)
-          const slotTime = new Date(check)
-          slotTime.setHours(hour24, m, 0, 0)
-          if (slotTime <= nowPt) continue
-          schedule = `${dateStr} · ${timeLabel} PT`
-          slotFound = true
-          break
-        }
-      }
-
-      if (!slotFound) {
-        // Nothing free in the next two weeks — use tomorrow's lunch slot rather than
-        // today's, which may already have passed on the PT clock.
-        const fallback = new Date(nowPt)
-        fallback.setDate(fallback.getDate() + 1)
-        schedule = `${dayNames[fallback.getDay()]}, ${monthNames[fallback.getMonth()]} ${fallback.getDate()} · 12:00 PM PT`
-      }
-
-      // Write the schedule back
-      manifest.posts[postIndex].proposed_schedule = schedule
-    }
+    // The authoritative slot is allocated inside the fresh-SHA transaction below.
 
     // Idempotency check via shared normalizer
     const effectiveStatus = normalizeStatus(post)
@@ -334,22 +250,21 @@ export async function POST(request: Request) {
         manifest.posts[postIndex].image_urls = usableImageUrls
         manifest.posts[postIndex].has_images = true
       }
-      await saveManifest(manifest, path)
       const githubOk = await writeApprovalToGitHub(post_id, approvedAt, schedule, usableImageUrls)
       if (!githubOk) {
         return Response.json({
           success: false,
           error: "Approval exists locally but could not be persisted to GitHub. Try again before relying on this post to publish.",
           post_id,
-          scheduled_for: schedule,
+          scheduled_for: githubOk || schedule,
           github_persisted: false,
         }, { status: 502 })
       }
       return Response.json({
         success: true,
-        message: `"${post.title}" was already approved and scheduled for ${schedule}`,
+        message: `"${post.title}" was already approved and scheduled for ${githubOk || schedule}`,
         post_id,
-        scheduled_for: schedule,
+        scheduled_for: githubOk || schedule,
         already_approved: true,
         posted: false,
         github_persisted: true,
@@ -390,14 +305,11 @@ export async function POST(request: Request) {
     manifest.posts[postIndex].approved_at = approvedAt
     manifest.posts[postIndex].stuck = false
     manifest.posts[postIndex].skipped = false
-    const persistedImageUrls = isReel
-      ? (usableCoverUrl ? [usableCoverUrl] : usableImageUrls)
-      : usableImageUrls
+    const persistedImageUrls = isReel ? [] : usableImageUrls
     if (persistedImageUrls.length > 0) {
       manifest.posts[postIndex].image_urls = persistedImageUrls
       manifest.posts[postIndex].has_images = true
     }
-    await saveManifest(manifest, path)
 
     // Persist to GitHub repo — this is what survives deploys
     const githubOk = await writeApprovalToGitHub(post_id, approvedAt, schedule, persistedImageUrls)
@@ -406,65 +318,19 @@ export async function POST(request: Request) {
         success: false,
         error: "Approved locally, but GitHub persistence failed. The approval is not durable yet; try again before relying on this post to publish.",
         post_id,
-        scheduled_for: schedule,
+        scheduled_for: githubOk || schedule,
         posted: false,
         github_persisted: false,
       }, { status: 502 })
     }
 
-    // Check for immediate publish
-    const isImmediate = post.proposed_schedule === "Immediate on approval" ||
-                        post.original_schedule === "Immediate on approval"
-
-    if (isImmediate) {
-      try {
-        const publishUrl = `${origin}/api/publish`
-        const publishResp = await fetch(publishUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            caption: post.caption + "\n\n" + post.hashtags,
-            image_urls: usableImageUrls,
-            post_id: post.id,
-          }),
-        })
-        const publishResult = await publishResp.json()
-
-        if (publishResult.success || publishResult.media_id) {
-          manifest.posts[postIndex].status = "posted"
-          manifest.posts[postIndex].posted_at = new Date().toISOString()
-          manifest.posts[postIndex].instagram_url = publishResult.permalink || `https://www.instagram.com/p/${publishResult.media_id}/`
-          manifest.posts[postIndex].instagram_media_id = publishResult.media_id
-          await saveManifest(manifest, path)
-
-          return Response.json({
-            success: true,
-            message: `"${post.title}" posted immediately`,
-            post_id,
-            posted: true,
-            instagram_url: manifest.posts[postIndex].instagram_url,
-          })
-        } else {
-          return Response.json({
-            success: true,
-            message: `"${post.title}" approved but publish failed: ${publishResult.error || "unknown"}`,
-            post_id,
-          })
-        }
-      } catch (publishErr: any) {
-        return Response.json({
-          success: true,
-          message: `"${post.title}" approved but publish call failed: ${publishErr.message}`,
-          post_id,
-        })
-      }
-    }
+    // Approval never bypasses the shared cadence via immediate publishing.
 
     return Response.json({
       success: true,
-      message: `"${post.title}" approved and scheduled for ${schedule}`,
+      message: `"${post.title}" approved and scheduled for ${githubOk || schedule}`,
       post_id,
-      scheduled_for: schedule,
+      scheduled_for: githubOk || schedule,
       posted: false,
       github_persisted: true,
     })

@@ -28,17 +28,12 @@ def log(msg):
         pass
 
 
+from gb_schedule import parse_schedule, reel, active
+from gb_manifest import fetch_manifest
+
 def is_due(sched_str, now):
-    if not sched_str:
-        return False
-    # schedule format: "Wed, Aug 26 · 12:00 PM PT"
-    try:
-        dt = datetime.datetime.strptime(sched_str, "%a, %b %d · %I:%M %p %Z")
-        # naive local (VM UTC); compare with generous window
-        delta = now - dt
-        return datetime.timedelta(0) <= delta <= datetime.timedelta(hours=CATCHUP_HOURS)
-    except Exception:
-        return False
+    dt = parse_schedule(sched_str, now)
+    return dt is not None and datetime.timedelta(0) <= now-dt <= datetime.timedelta(hours=CATCHUP_HOURS)
 
 
 def poster_running():
@@ -48,28 +43,25 @@ def poster_running():
 
 
 def main():
-    m = json.load(open(MANIFEST))
-    now = datetime.datetime.now()
+    m, _ = fetch_manifest()
+    now = datetime.datetime.now(datetime.timezone.utc)
     candidates = []
     for p in m.get("posts", []):
-        if p.get("media_type") != "reel":
+        if not reel(p):
             continue
-        if p.get("status") != "approved":
+        if not active(p):
             continue
         if p.get("stuck") or p.get("skipped"):
             continue
         sched = p.get("proposed_schedule") or p.get("original_schedule")
         if is_due(sched, now):
-            # skip if already started (state file exists)
-            if Path(f"/tmp/gb_{p['id']}_cid.txt").exists():
-                continue
-            candidates.append((sched, p))
+            candidates.append((parse_schedule(sched, now), p))
     if not candidates:
         return  # silent
     if poster_running():
         log("poster already running — skipping dispatch")
         return  # one at a time
-    candidates.sort()
+    candidates.sort(key=lambda item: (item[0], item[1]["id"]))
     _, post = candidates[0]
     log("dispatching reel: " + post["id"] + " (" + post.get("title", "") + ") sched=" + str(candidates[0][0]))
     subprocess.Popen(

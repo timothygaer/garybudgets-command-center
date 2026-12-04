@@ -18,6 +18,8 @@ Design (reliable + does NOT interfere with carousels):
 Usage (on VM):  python3 gb_post_reel_standalone.py <post_id>
 """
 import sys, os, json, time, datetime, urllib.parse, requests, fcntl, subprocess
+from gb_schedule import reel, publish_gate
+from gb_manifest import fetch_manifest, update_manifest
 
 IG_ID = "17841414649666554"
 BASE = "https://graph.instagram.com/v21.0/" + IG_ID
@@ -55,7 +57,7 @@ def read_state(kind):
 
 
 def find_post():
-    m = json.load(open(MANIFEST))
+    m, _ = fetch_manifest()
     for p in m.get("posts", []):
         if p.get("id") == sys.argv[1]:
             return p
@@ -116,46 +118,12 @@ def permalink(mid, tok):
 
 
 def safe_mark_posted(post, mid, perm, ts):
-    """SHORT, lock-protected pull-apply-commit-push. Falls back to the reconciler
-    (caption match) if anything fails — this is a best-effort sync only."""
-    try:
-        lock = open(AUTO_LOCK, "w")
-        fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        print("AUTO_LOCK held (carousel posting) — skipping manifest write; reconciler will mark posted")
-        return False
-    try:
-        subprocess.run(["git", "pull", "--ff-only", "origin", "main"],
-                       cwd=REPO_DIR, capture_output=True, text=True, timeout=30, check=False)
-        m = json.load(open(MANIFEST))
-        for p in m.get("posts", []):
-            if p.get("id") == post["id"]:
-                p["status"] = "posted"
-                p["posted_at"] = ts or datetime.datetime.now(datetime.timezone.utc).isoformat()
-                p["instagram_url"] = perm
-                p["instagram_media_id"] = mid
-                p["stuck"] = False
-                p.pop("stuck_at", None)
-                break
-        json.dump(m, open(MANIFEST, "w"), indent=2, ensure_ascii=False)
-        subprocess.run(["git", "add", "manifest.json"], cwd=REPO_DIR, capture_output=True, text=True, timeout=15, check=False)
-        subprocess.run(["git", "commit", "-m", f"auto: reel {post['id']} published [Oracle]"],
-                       cwd=REPO_DIR, capture_output=True, text=True, timeout=20, check=False)
-        r = subprocess.run(["git", "push"], cwd=REPO_DIR, capture_output=True, text=True, timeout=45)
-        if r.returncode != 0:
-            print("git push failed (reconciler will still mark posted):", r.stderr.strip()[-300:])
-            return False
-        print("manifest marked posted + pushed")
-        return True
-    except Exception as e:
-        print("safe_mark_posted failed (reconciler will cover):", e)
-        return False
-    finally:
-        try:
-            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
-            lock.close()
-        except Exception:
-            pass
+    def apply(m):
+        p = next(p for p in m['posts'] if p['id']==post['id'])
+        p.update(status='posted', posted_at=ts or datetime.datetime.now(datetime.timezone.utc).isoformat(), instagram_url=perm, instagram_media_id=mid, stuck=False)
+        p.pop('stuck_at', None)
+    update_manifest(apply, f"auto: reel {post['id']} published [Oracle]")
+    return True
 
 
 def main():
@@ -165,7 +133,7 @@ def main():
     post = find_post()
     if not post:
         print("ERROR: post not found"); sys.exit(1)
-    if post.get("media_type") != "reel":
+    if not reel(post):
         print(f"ERROR: {post['id']} is media_type={post.get('media_type')} — this poster is REEL-ONLY. Aborting (carousel path untouched).")
         sys.exit(1)
     SLUG = post["id"]
@@ -187,7 +155,8 @@ def main():
     mid = read_state("mid")
     if not mid:
         print("publishing...")
-        mid = publish(cid, tok)
+        with publish_gate(post["id"], tok, REPO_DIR):
+            mid = publish(cid, tok)
         write_state("mid", mid)
         print("media_id:", mid)
     else:

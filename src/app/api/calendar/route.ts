@@ -3,6 +3,7 @@ import { readFile } from "fs/promises"
 import { existsSync } from "fs"
 import { join } from "path"
 import { normalizeStatus } from "@/lib/manifest"
+import { parseSchedule, TZ } from "@/lib/schedule"
 
 const SRC_PATH = join(process.cwd(), "manifest.json")
 const GITHUB_MANIFEST_URL = "https://api.github.com/repos/timothygaer/garybudgets-command-center/contents/manifest.json"
@@ -61,20 +62,9 @@ type Manifest = {
 
 /** Parse a schedule string like "Mon, Jun 22 · 4:00 PM PT" into {date, time} */
 function parseScheduleStr(schedStr: string): { date: string | null; time: string } {
-  const months: Record<string, number> = {
-    Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
-    Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
-  }
-  // Match: "Mon, Jun 22 · 4:00 PM PT" or "Mon, Jun 22 · 4:00 PM ET"
-  const match = schedStr.match(/(\w+), (\w+) (\d+) · (\d+):(\d+) (AM|PM)/)
-  if (!match) return { date: null, time: "" }
-  const month = months[match[2]]
-  if (month === undefined) return { date: null, time: "" }
-  const day = parseInt(match[3])
-  const year = new Date().getFullYear()
-  const date = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
-  const time = `${match[4]}:${match[5]} ${match[6]} PT`
-  return { date, time }
+  const dt = parseSchedule(schedStr)
+  if (!dt) return { date: null, time: "" }
+  return { date: new Intl.DateTimeFormat("en-CA", {timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(dt), time: new Intl.DateTimeFormat("en-US", {timeZone:TZ,hour:"numeric",minute:"2-digit"}).format(dt)+" PT" }
 }
 
 export async function GET() {
