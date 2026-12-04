@@ -250,7 +250,7 @@ export async function POST(request: Request) {
         manifest.posts[postIndex].image_urls = usableImageUrls
         manifest.posts[postIndex].has_images = true
       }
-      const githubOk = await writeApprovalToGitHub(post_id, approvedAt, schedule, usableImageUrls)
+      const githubOk = await writeApprovalToGitHub(post_id, approvedAt, schedule, [])
       if (!githubOk) {
         return Response.json({
           success: false,

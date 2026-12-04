@@ -56,9 +56,9 @@ def sync_repo():
         # spam Telegram every 15 minutes for expected local changes.
         return False
     run(["git", "fetch", "origin", "main"])
-    pull = run(["git", "pull", "--rebase", "origin", "main"])
+    pull = run(["git", "pull", "--ff-only", "origin", "main"])
     if pull.returncode != 0:
-        raise RuntimeError("git pull --rebase failed: " + (pull.stderr.strip()[-500:] or str(pull.returncode)))
+        raise RuntimeError("git pull --ff-only failed: " + (pull.stderr.strip()[-500:] or str(pull.returncode)))
     return True
 
 
