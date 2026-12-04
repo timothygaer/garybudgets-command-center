@@ -6180,7 +6180,7 @@
       "slide_count": 6,
       "build_type": "reel",
       "original_schedule": null,
-      "proposed_schedule": null,
+      "proposed_schedule": "Fri, Dec 4 · 5:00 PM PT",
       "caption": "An animated film taking the feature prize is a headline worth reading carefully.\n\nAccording to Variety, The Violinist won Best Feature Film and Best Animation at the Asian Academy Creative Awards, representing Singapore. This award reporting is attributed to Variety; we have not independently corroborated the grand-final results.\n\nOur producer takeaway is a planning checklist, not a claim about this film’s finances: keep development, animation, post-production, revisions, delivery and campaign spending visible. An award is not a budget disclosure, and it is not evidence of profit. Separate money you have secured from sales you hope to make.\n\nSave this for your next production meeting, and share it with a producer building an animation budget.\n\nRead the actual Variety article:\nhttps://variety.com/2026/tv/awards/annecy-winner-the-violinist-asian-academy-creative-awards-1236964323/\n\nJoin the Gary Budgets beta waitlist at garybudgets.com.\n\n#Filmmaking #Animation #FilmBudgeting #AnimationProduction #GaryBudgets",
       "hashtags": "",
       "slides": [
@@ -6221,7 +6221,7 @@
           "prompt_summary": "Create a photorealistic cinematic film still, vertical 9:16. empty director chair beside violin case on a dark rehearsal stage, warm worklight in distance. Shot on an ARRI Alexa with a vintage 50mm lens, Kodak 500T grain, slight underexposure, asymmetric composition, realistic imperfections, motivated practical lighting. Upper and middle region dark and uncluttered for later typography. Rich photographic detail, not an illustration. No people, faces, text, numbers, logos, signage, watermarks, UI, awards or trophies. Not an actual film still; conceptual production photography."
         }
       ],
-      "status": "ready",
+      "status": "approved",
       "has_images": true,
       "image_file_names": [],
       "created_at": "2026-12-03T17:25:46.902Z",
@@ -6234,12 +6234,16 @@
       "duplicate_note": "No close match in the existing-post corpus.",
       "video_url": "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca.mp4",
       "cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca-cover.jpg",
-      "approved_at": null,
+      "approved_at": "2026-12-04T06:17:32.540Z",
       "approved_by": null,
       "media_type": "reel",
       "images_built_at": "2026-12-04T05:29:33.823325+00:00",
-      "image_urls": [],
-      "image_file_ids": []
+      "image_urls": [
+        "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca-cover.jpg"
+      ],
+      "image_file_ids": [],
+      "stuck": false,
+      "skipped": false
     }
   ],
   "updated_at": "2026-10-13T05:01:44.519523Z"
