@@ -113,13 +113,17 @@ def cta_visual_prompt() -> str:
 # For designed-slide v2, the AI renders the text directly into the image.
 
 
-def hook_text_prompt() -> str:
+def hook_text_prompt(topic: str = "") -> str:
     """The hook that appears ON the slide (rendered by AI)."""
+    if topic:
+        return topic
     return "HOLLYWOOD IS USING AI RIGHT NOW — AND IT'S NOT WHAT YOU THINK"
 
 
-def value_text_prompts(topic: str) -> list[str]:
+def value_text_prompts(topics: list[str] | None = None) -> list[str]:
     """Scenes 2-5: value points rendered into the image."""
+    if topics:
+        return topics
     return [
         f"50+ AI tools in production\nAlready used on 1,000+ films\nSaving millions in post-production\nBut no one talks about the risk",
         "AI script breakdowns\nCut below-the-line guesswork by 40%\nPredictable budget ranges\nDay-count accuracy improving",
@@ -128,8 +132,10 @@ def value_text_prompts(topic: str) -> list[str]:
     ]
 
 
-def cta_text_prompt() -> str:
+def cta_text_prompt(topic: str = "") -> str:
     """Scene 6: CTA rendered into the image."""
+    if topic:
+        return f"{topic}\ngarybudgets.com"
     return "BUILD BUDGETS THAT ACTUALLY WORK\ngarybudgets.com"
 
 
@@ -220,8 +226,12 @@ def build_reel(topic_title: str, topic_body: str,
                slug: str | None = None,
                music: str | None = None,
                output_dir: str | None = None,
-               engine: str = "designed") -> Path:
+               engine: str = "designed",
+               text_hooks: list[str] | None = None) -> Path:
     """Build a complete reel from a topic.
+
+    If text_hooks is provided, it replaces the default text prompts.
+    Must contain exactly 6 strings: [hook, val1, val2, val3, val4, cta].
 
     Returns the path to the final MP4.
     """
@@ -252,9 +262,12 @@ def build_reel(topic_title: str, topic_body: str,
     prompts.append(cta_visual_prompt())
 
     # Text prompts for the AI (baked into the image)
-    text_prompts = [hook_text_prompt()]
-    text_prompts.extend(value_text_prompts(topic_title))
-    text_prompts.append(cta_text_prompt())
+    if text_hooks:
+        text_prompts = list(text_hooks)  # use provided text directly
+    else:
+        text_prompts = [hook_text_prompt()]
+        text_prompts.extend(value_text_prompts())
+        text_prompts.append(cta_text_prompt())
 
     frames = []
     env = dict(os.environ)
@@ -346,6 +359,12 @@ def main():
                     help="Renderer: designed-slide v2 (default) or kinetic-text")
     ap.add_argument("--montage-only", action="store_true",
                     help="Only generate QA montage from existing frames")
+    ap.add_argument("--text-hook", help="Scene 1 hook text (AI renders into image)")
+    ap.add_argument("--text-val1", help="Scene 2 value text")
+    ap.add_argument("--text-val2", help="Scene 3 value text")
+    ap.add_argument("--text-val3", help="Scene 4 value text")
+    ap.add_argument("--text-val4", help="Scene 5 value text")
+    ap.add_argument("--text-cta", help="Scene 6 CTA text")
 
     args = ap.parse_args()
 
@@ -361,8 +380,21 @@ def main():
         ap.print_help()
         sys.exit(1)
 
+    # Build text_hooks from CLI args if any are provided
+    text_hooks = None
+    if args.text_hook or args.text_val1 or args.text_val4:
+        text_hooks = [
+            args.text_hook or "HOLLYWOOD IS USING AI RIGHT NOW",
+            args.text_val1 or "AI tools in production\nCut guesswork by 40%",
+            args.text_val2 or "Black box estimation\nAI hallucinates crew needs",
+            args.text_val3 or "Bias toward big-budget patterns\nNo audit trail",
+            args.text_val4 or "The smart way forward\nHuman overrides everything",
+            args.text_cta or "BUILD BUDGETS THAT ACTUALLY WORK\ngarybudgets.com",
+        ]
+
     out = build_reel(title, body, slug=args.slug, music=args.music,
-                     output_dir=args.out, engine=args.engine)
+                     output_dir=args.out, engine=args.engine,
+                     text_hooks=text_hooks)
 
     if out.exists():
         print(f"\nReel saved to: {out}")

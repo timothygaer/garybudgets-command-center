@@ -1,0 +1,40 @@
+{
+  "slug": "reel-house-tax-credit",
+  "title": "House Tax Credit Hearing Dec 10",
+  "music": "public/reels/audio/bed-midnight-noir.mp3",
+  "music_volume": 0.34,
+  "out_video": "public/reels/reel-house-tax-credit.mp4",
+  "out_montage": "public/reels/reel-house-tax-credit-montage.jpg",
+  "scenes": [
+    {
+      "img": "public/reels/bg/reel-house-tax-credit/00.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-house-tax-credit/01.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-house-tax-credit/02.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-house-tax-credit/03.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-house-tax-credit/04.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-house-tax-credit/05.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    }
+  ]
+}

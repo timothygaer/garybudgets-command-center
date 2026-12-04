@@ -1,0 +1,40 @@
+{
+  "slug": "reel-digger-bomb",
+  "title": "Digger: $245M Box Office Bomb",
+  "music": "public/reels/audio/bed-graycelluloid-train-sequence.mp3",
+  "music_volume": 0.34,
+  "out_video": "public/reels/reel-digger-bomb.mp4",
+  "out_montage": "public/reels/reel-digger-bomb-montage.jpg",
+  "scenes": [
+    {
+      "img": "public/reels/bg/reel-digger-bomb/00.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-digger-bomb/01.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-digger-bomb/02.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-digger-bomb/03.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-digger-bomb/04.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-digger-bomb/05.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    }
+  ]
+}

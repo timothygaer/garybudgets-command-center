@@ -1,0 +1,40 @@
+{
+  "slug": "reel-netflix-cliff-booth",
+  "title": "Netflix Dec 2026: Fincher/Tarantino/Pitt Return",
+  "music": "public/reels/audio/bed-darkness-arrive.mp3",
+  "music_volume": 0.34,
+  "out_video": "public/reels/reel-netflix-cliff-booth.mp4",
+  "out_montage": "public/reels/reel-netflix-cliff-booth-montage.jpg",
+  "scenes": [
+    {
+      "img": "public/reels/bg/reel-netflix-cliff-booth/00.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-netflix-cliff-booth/01.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-netflix-cliff-booth/02.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-netflix-cliff-booth/03.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-netflix-cliff-booth/04.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    },
+    {
+      "img": "public/reels/bg/reel-netflix-cliff-booth/05.jpg",
+      "duration": 5.0,
+      "motion": "zoom_in"
+    }
+  ]
+}
