@@ -6498,7 +6498,7 @@
       "slide_count": 6,
       "build_type": "reel",
       "original_schedule": null,
-      "proposed_schedule": null,
+      "proposed_schedule": "Mon, Dec 7 · 12:00 PM PT",
       "caption": "REEL: House Committee to Hold Hearing Next Thursday on Hollywood Tax Credit\n\nThe House Ways and Means Committee will hold a hearing next Thursday on the state of the U.S.\n\nThe filmmaker's read: what it means for the money side of the business.\n\nWhy it's on the list: corroborated by 4 independent sources; published 2h ago; Variety is a trade source.\n\nWhat's your take — does this change anything for the films you're working on? Drop it in the comments.\n\nFollow @garyfilmbudgets for daily film industry news.",
       "hashtags": "#FilmFinance #FilmNews #IndieFilm #FilmBudgeting #FilmIndustry",
       "slides": [
@@ -6533,7 +6533,7 @@
           "prompt_summary": "Close with the Gary Budgets call to action: follow @garyfilmbudgets for daily film industry news."
         }
       ],
-      "status": "ready",
+      "status": "approved",
       "has_images": true,
       "image_file_names": [
         "1.png",
@@ -6555,7 +6555,13 @@
       "cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-house-tax-credit.jpg",
       "has_reel_video": true,
       "reel_video_url": "https://garybudgets-command-center.vercel.app/reels/reel-house-tax-credit.mp4",
-      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-house-tax-credit-cover.jpg"
+      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-house-tax-credit-cover.jpg",
+      "approved_at": "2026-12-04T16:28:29.176Z",
+      "stuck": false,
+      "skipped": false,
+      "image_urls": [
+        "https://garybudgets-command-center.vercel.app/reels/reel-house-tax-credit.jpg"
+      ]
     },
     {
       "id": "scout-1796365097446-3",
