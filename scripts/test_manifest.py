@@ -20,6 +20,6 @@ class ManifestTests(unittest.TestCase):
         def apply(fn,message):fn(remote);return remote
         with tempfile.TemporaryDirectory() as d:
             Path(d,'manifest.json').write_text(json.dumps(local))
-            with patch.object(g.subprocess,'check_output',return_value=json.dumps(old).encode()),patch.object(g.subprocess,'run'),patch.object(g,'update_manifest',side_effect=apply):g.persist_local_delta(d,'test')
+            with patch.object(g.subprocess,'check_output',return_value=json.dumps(old).encode()),patch.object(g.subprocess,'run',return_value=Mock(returncode=0)), patch.object(g,'update_manifest',side_effect=apply):g.persist_local_delta(d,'test')
         self.assertEqual(remote['posts'][0]['status'],'posted');self.assertEqual(remote['posts'][0]['caption'],'new caption');self.assertEqual(remote['posts'][0]['proposed_schedule'],'new slot');self.assertEqual(len(remote['posts']),2)
 if __name__=='__main__':unittest.main()

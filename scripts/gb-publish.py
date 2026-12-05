@@ -165,7 +165,8 @@ def sync_repo_before_publish():
     status = subprocess.run(["git", "status", "--porcelain"], cwd=str(REPO_DIR), capture_output=True, text=True, timeout=15, check=True)
     if status.stdout.strip():
         raise RuntimeError("Repo has uncommitted changes; refusing unsafe publisher sync")
-    subprocess.run(["git", "pull", "--ff-only", "origin", "main"], cwd=str(REPO_DIR), capture_output=True, text=True, timeout=60, check=True)
+    from gb_manifest import git_sync
+    git_sync(REPO_DIR)
 
 
 from gb_schedule import parse_schedule, reel, publish_gate

@@ -25,7 +25,13 @@ def fmt_schedule(dt):
 def posted(p): return bool(p.get('posted_at') or p.get('instagram_media_id') or p.get('instagram_url') or p.get('status')=='posted')
 def active(p): return not posted(p) and not p.get('stuck') and not p.get('skipped') and bool(p.get('approved_at') or p.get('status')=='approved')
 def reel(p): return p.get('media_type')=='reel' or bool(p.get('video_url')) or p.get('build_type')=='reel'
-def iso(s): return datetime.fromisoformat(s.replace('Z','+00:00')).astimezone(PT)
+def iso(s):
+    # Graph returns +0000; Python 3.10 requires +00:00.
+    value = re.sub(r'([+-]\d{2})(\d{2})$', r'\1:\2', s.replace('Z', '+00:00'))
+    dt = datetime.fromisoformat(value)
+    if dt.tzinfo is None:
+        raise ValueError('Timezone required: ' + s)
+    return dt.astimezone(PT)
 
 def occupied(posts, exclude=None):
     result=[]

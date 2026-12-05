@@ -17,7 +17,7 @@ REPO_DIR = os.path.expanduser("~") + "/garybudgets/repo"
 MANIFEST = REPO_DIR + "/manifest.json"
 POSTER = REPO_DIR + "/scripts/gb_post_reel_standalone.py"
 LOG = os.path.expanduser("~") + "/garybudgets/logs/reel_dispatch.log"
-CATCHUP_HOURS = 24  # a due reel more than 24h past its slot is stale; skip it
+
 
 
 def log(msg):
@@ -28,12 +28,18 @@ def log(msg):
         pass
 
 
-from gb_schedule import parse_schedule, reel, active
+from gb_schedule import parse_schedule, reel, active, PT, iso
 from gb_manifest import fetch_manifest
 
 def is_due(sched_str, now):
     dt = parse_schedule(sched_str, now)
-    return dt is not None and datetime.timedelta(0) <= now-dt <= datetime.timedelta(hours=CATCHUP_HOURS)
+    return (dt is not None and dt <= now and
+            dt.astimezone(PT).date() == now.astimezone(PT).date() and
+            now.astimezone(PT).weekday() != 6)
+
+
+def retry_ready(p, now):
+    return not p.get('next_attempt_at') or iso(p['next_attempt_at']) <= now
 
 
 def poster_running():
@@ -54,7 +60,7 @@ def main():
         if p.get("stuck") or p.get("skipped"):
             continue
         sched = p.get("proposed_schedule") or p.get("original_schedule")
-        if is_due(sched, now):
+        if is_due(sched, now) and retry_ready(p, now):
             candidates.append((parse_schedule(sched, now), p))
     if not candidates:
         return  # silent
@@ -64,14 +70,18 @@ def main():
     candidates.sort(key=lambda item: (item[0], item[1]["id"]))
     _, post = candidates[0]
     log("dispatching reel: " + post["id"] + " (" + post.get("title", "") + ") sched=" + str(candidates[0][0]))
+    attempt_log = open(os.path.expanduser("~") + f"/garybudgets/logs/reel_{post['id']}.log", "a")
+    attempt_log.write("\nATTEMPT " + now.isoformat() + " " + post['id'] + "\n")
+    attempt_log.flush()
     subprocess.Popen(
         ["/usr/bin/python3", "-u", POSTER, post["id"]],
-        stdout=open(os.path.expanduser("~") + f"/garybudgets/logs/reel_{post['id']}.log", "w"),
+        stdout=attempt_log,
         stderr=subprocess.STDOUT,
         stdin=subprocess.DEVNULL,
         start_new_session=True,
     )
-    print("DISPPATCHED_REEL " + post["id"])
+    attempt_log.close()
+    print("DISPATCHED_REEL " + post["id"])
 
 
 if __name__ == "__main__":

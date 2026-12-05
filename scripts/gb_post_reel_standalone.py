@@ -18,7 +18,7 @@ Design (reliable + does NOT interfere with carousels):
 Usage (on VM):  python3 gb_post_reel_standalone.py <post_id>
 """
 import sys, os, json, time, datetime, urllib.parse, requests, fcntl, subprocess
-from gb_schedule import reel, publish_gate
+from gb_schedule import reel, publish_gate, active, iso
 from gb_manifest import fetch_manifest, update_manifest
 
 IG_ID = "17841414649666554"
@@ -41,12 +41,18 @@ def token():
 
 
 def state_path(kind):
+    if kind == 'publish_started':
+        return os.path.expanduser(f'~/garybudgets/gb_{SLUG}_{kind}.txt')
     return f"/tmp/gb_{SLUG}_{kind}.txt"
 
 
 def write_state(kind, val):
-    with open(state_path(kind), "w") as f:
+    temporary = state_path(kind) + '.new'
+    with open(temporary, "w") as f:
         f.write(str(val))
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(temporary, state_path(kind))
 
 
 def read_state(kind):
@@ -137,6 +143,10 @@ def main():
         print(f"ERROR: {post['id']} is media_type={post.get('media_type')} — this poster is REEL-ONLY. Aborting (carousel path untouched).")
         sys.exit(1)
     SLUG = post["id"]
+    if not active(post):
+        print('SKIP: no active approval'); return
+    if post.get('next_attempt_at') and iso(post['next_attempt_at']) > datetime.datetime.now(datetime.timezone.utc):
+        print('SKIP: retry backoff'); return
     tok = token()
     print("post:", post["id"], "| video:", post.get("video_url"))
 
@@ -154,10 +164,13 @@ def main():
 
     mid = read_state("mid")
     if not mid:
+        if read_state('publish_started'):
+            raise RuntimeError('AMBIGUOUS_PUBLISH: reconcile account before any retry')
         print("publishing...")
         with publish_gate(post["id"], tok, REPO_DIR):
+            write_state('publish_started', datetime.datetime.now(datetime.timezone.utc).isoformat())
             mid = publish(cid, tok)
-        write_state("mid", mid)
+            write_state("mid", mid)
         print("media_id:", mid)
     else:
         print("already published, media_id", mid)
@@ -172,5 +185,39 @@ def main():
     print("DONE — reel posted:", perm)
 
 
+def record_failure(post_id, error):
+    now = datetime.datetime.now(datetime.timezone.utc)
+    # Never log request URLs (they can contain access tokens).
+    detail = type(error).__name__ + ': ' + str(error).split('access_token=')[0][:500]
+    def apply(m):
+        p = next(p for p in m['posts'] if p['id'] == post_id)
+        if not active(p): return
+        count = int(p.get('attempt_count') or 0) + 1
+        ambiguous = bool(read_state('publish_started'))
+        p.update(attempt_count=count, last_error=detail, last_attempt_at=now.isoformat(),
+                 next_attempt_at=(now + datetime.timedelta(minutes=min(60, 15 * 2**min(count-1, 2)))).isoformat())
+        if count >= 4 or ambiguous:
+            p.update(stuck=True, stuck_at=now.isoformat())
+    update_manifest(apply, 'auto: bounded reel failure ' + post_id)
+
+
+def run_locked():
+    if len(sys.argv) != 2 or not all(c.isalnum() or c in '-_' for c in sys.argv[1]):
+        raise SystemExit('usage: gb_post_reel_standalone.py <post_id>')
+    global SLUG
+    SLUG = sys.argv[1]
+    # Kernel-held for the whole attempt: cron/manual launches cannot duplicate it.
+    with open(os.path.expanduser('~/garybudgets/reel-' + SLUG + '.lock'), 'a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print('SKIP_LOCKED: ' + SLUG); return
+        try:
+            main()
+        except Exception as error:
+            record_failure(SLUG, error)
+            raise
+
+
 if __name__ == "__main__":
-    main()
+    run_locked()

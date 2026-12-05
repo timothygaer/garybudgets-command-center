@@ -1,5 +1,5 @@
 """Fresh-SHA, field-scoped manifest writes; never replay stale whole files."""
-import os, json, base64, subprocess
+import os, json, base64, subprocess, re
 from pathlib import Path
 import requests
 URL='https://api.github.com/repos/timothygaer/garybudgets-command-center/contents/manifest.json'
@@ -43,5 +43,13 @@ def persist_local_delta(repo,message):
     actual=update_manifest(apply,message)
     # Restore ONLY our manifest delta, then fast-forward. Unrelated files untouched.
     subprocess.run(['git','restore','--source=HEAD','--','manifest.json'],cwd=repo,check=True)
-    subprocess.run(['git','pull','--ff-only','origin','main'],cwd=repo,check=True,timeout=60,capture_output=True)
+    git_sync(repo)
     return True
+
+def git_sync(repo):
+    result = subprocess.run(['git','pull','--ff-only','origin','main'], cwd=repo,
+                            timeout=60, capture_output=True, text=True)
+    if result.returncode:
+        detail = re.sub(r'https://[^/@\s]+@', 'https://[redacted]@', result.stderr)
+        detail = re.sub(r'(gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+)', '[redacted]', detail)
+        raise RuntimeError('GIT_SYNC exit ' + str(result.returncode) + ': ' + detail[-2000:])
