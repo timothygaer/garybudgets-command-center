@@ -106,6 +106,20 @@ def wait_finished(cid, tok, timeout=7200):
     raise RuntimeError("container still " + last + " after " + str(timeout) + "s")
 
 
+def resumable_container(cid, tok):
+    if not cid or read_state('mid') or read_state('publish_started'):
+        return cid
+    r = requests.get(NODE + cid, params={'fields': 'status_code', 'access_token': tok}, timeout=30)
+    r.raise_for_status()
+    data = r.json()
+    if data.get('error') or not data.get('status_code'):
+        raise RuntimeError('Cannot verify saved container status')
+    if data['status_code'] in ('EXPIRED', 'ERROR'):
+        print('saved container is terminal; replacing unpublished container', cid, data['status_code'])
+        return None
+    return cid
+
+
 def publish(cid, tok):
     time.sleep(10)
     r = requests.post(BASE + "/media_publish", json={"creation_id": cid, "access_token": tok}, timeout=30)
@@ -150,7 +164,7 @@ def main():
     tok = token()
     print("post:", post["id"], "| video:", post.get("video_url"))
 
-    cid = read_state("cid")
+    cid = resumable_container(read_state("cid"), tok)
     if cid:
         print("resuming with existing container", cid)
     else:

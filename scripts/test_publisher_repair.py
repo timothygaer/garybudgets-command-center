@@ -9,6 +9,15 @@ import gb_post_reel_standalone as p
 import gb_manifest as m
 
 class RepairTests(unittest.TestCase):
+    def test_expired_unpublished_container_and_ambiguity(self):
+        from unittest.mock import Mock
+        response=Mock();response.json.return_value={'status_code':'EXPIRED'}
+        with patch.object(p,'read_state',return_value=None), patch.object(p.requests,'get',return_value=response):
+            self.assertIsNone(p.resumable_container('expired','token'))
+        with patch.object(p,'read_state',return_value='started'), patch.object(p.requests,'get') as get:
+            self.assertEqual(p.resumable_container('ambiguous','token'),'ambiguous')
+            get.assert_not_called()
+
     def test_real_graph_timestamp_python310(self):
         self.assertEqual(s.iso('2026-11-24T23:08:59+0000'), s.iso('2026-11-24T23:08:59Z'))
         self.assertEqual(s.iso('2026-11-24T15:08:59-0800'), s.iso('2026-11-24T23:08:59+00:00'))
