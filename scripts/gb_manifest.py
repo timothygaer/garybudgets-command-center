@@ -47,9 +47,15 @@ def persist_local_delta(repo,message):
     return True
 
 def git_sync(repo):
-    result = subprocess.run(['git','pull','--ff-only','origin','main'], cwd=repo,
-                            timeout=60, capture_output=True, text=True)
-    if result.returncode:
-        detail = re.sub(r'https://[^/@\s]+@', 'https://[redacted]@', result.stderr)
-        detail = re.sub(r'(gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+)', '[redacted]', detail)
-        raise RuntimeError('GIT_SYNC exit ' + str(result.returncode) + ': ' + detail[-2000:])
+    # Concurrent cron fetches overwrite FETCH_HEAD, making `git pull` report
+    # "Cannot fast-forward to multiple branches". Never merge FETCH_HEAD.
+    commands = [
+        ['git','fetch','--no-write-fetch-head','origin','refs/heads/main:refs/remotes/origin/main'],
+        ['git','merge','--ff-only','refs/remotes/origin/main'],
+    ]
+    for command in commands:
+        result = subprocess.run(command, cwd=repo, timeout=60, capture_output=True, text=True)
+        if result.returncode:
+            detail = re.sub(r'https://[^/@\s]+@', 'https://[redacted]@', result.stderr)
+            detail = re.sub(r'(gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+)', '[redacted]', detail)
+            raise RuntimeError('GIT_SYNC ' + command[1] + ' exit ' + str(result.returncode) + ': ' + detail[-2000:])

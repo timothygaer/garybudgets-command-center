@@ -65,6 +65,13 @@ class RepairTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'lock contention') as caught: m.git_sync('.')
         self.assertNotIn('ghp_FAKE',str(caught.exception))
 
+    def test_sync_does_not_consume_shared_fetch_head(self):
+        from unittest.mock import Mock
+        with patch.object(m.subprocess,'run',return_value=Mock(returncode=0)) as run:
+            m.git_sync('.')
+        self.assertIn('--no-write-fetch-head',run.call_args_list[0].args[0])
+        self.assertEqual(run.call_args_list[1].args[0],['git','merge','--ff-only','refs/remotes/origin/main'])
+
     def test_combined_cadence(self):
         post={'status':'approved','proposed_schedule':'Sat, Dec 5, 2026 · 9:00 AM PT'}
         now=s.iso('2026-12-05T17:00Z')
