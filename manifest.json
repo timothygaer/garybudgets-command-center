@@ -6226,7 +6226,7 @@
           "prompt_summary": "Create a photorealistic cinematic film still, vertical 9:16. empty director chair beside violin case on a dark rehearsal stage, warm worklight in distance. Shot on an ARRI Alexa with a vintage 50mm lens, Kodak 500T grain, slight underexposure, asymmetric composition, realistic imperfections, motivated practical lighting. Upper and middle region dark and uncluttered for later typography. Rich photographic detail, not an illustration. No people, faces, text, numbers, logos, signage, watermarks, UI, awards or trophies. Not an actual film still; conceptual production photography."
         }
       ],
-      "status": "approved",
+      "status": "posted",
       "has_images": true,
       "image_file_names": [],
       "created_at": "2026-12-03T17:25:46.902Z",
@@ -6251,7 +6251,10 @@
       "skipped": false,
       "has_reel_video": true,
       "reel_video_url": "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca.mp4",
-      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca"
+      "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca",
+      "posted_at": "2026-12-05T17:09:19+0000",
+      "instagram_url": "https://www.instagram.com/reel/Dgkx-mhqBXP/",
+      "instagram_media_id": "18174521563462181"
     },
     {
       "id": "scout-1796365097445-1",
