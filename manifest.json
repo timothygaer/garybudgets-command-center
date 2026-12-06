@@ -7030,15 +7030,16 @@
       "reel_video_url": "https://garybudgets-command-center.vercel.app/reels/reel-digger-bomb.mp4",
       "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-digger-bomb-cover.jpg",
       "approved_at": "2026-12-04T16:28:11.653Z",
-      "stuck": false,
+      "stuck": true,
       "skipped": false,
       "image_urls": [
         "https://garybudgets-command-center.vercel.app/reels/reel-digger-bomb.jpg"
       ],
-      "attempt_count": 3,
+      "attempt_count": 4,
       "last_error": "RuntimeError: CADENCE_HOLD: max 2/day, min 4 hours, Mon-Sat and due today required",
-      "last_attempt_at": "2026-12-06T02:15:04.149248+00:00",
-      "next_attempt_at": "2026-12-06T03:15:04.149248+00:00"
+      "last_attempt_at": "2026-12-06T03:30:04.162229+00:00",
+      "next_attempt_at": "2026-12-06T04:30:04.162229+00:00",
+      "stuck_at": "2026-12-06T03:30:04.162229+00:00"
     }
   ],
   "updated_at": "2026-12-04T09:58:10.484203+00:00"
