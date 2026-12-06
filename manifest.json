@@ -7035,10 +7035,10 @@
       "image_urls": [
         "https://garybudgets-command-center.vercel.app/reels/reel-digger-bomb.jpg"
       ],
-      "attempt_count": 1,
+      "attempt_count": 2,
       "last_error": "RuntimeError: CADENCE_HOLD: max 2/day, min 4 hours, Mon-Sat and due today required",
-      "last_attempt_at": "2026-12-06T01:00:36.110285+00:00",
-      "next_attempt_at": "2026-12-06T01:15:36.110285+00:00"
+      "last_attempt_at": "2026-12-06T01:30:04.531680+00:00",
+      "next_attempt_at": "2026-12-06T02:00:04.531680+00:00"
     }
   ],
   "updated_at": "2026-12-04T09:58:10.484203+00:00"
