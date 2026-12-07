@@ -6538,7 +6538,7 @@
           "prompt_summary": "Close with the Gary Budgets call to action: follow @garyfilmbudgets for daily film industry news."
         }
       ],
-      "status": "approved",
+      "status": "posted",
       "has_images": true,
       "image_file_names": [
         "1.png",
@@ -6566,7 +6566,10 @@
       "skipped": false,
       "image_urls": [
         "https://garybudgets-command-center.vercel.app/reels/reel-house-tax-credit.jpg"
-      ]
+      ],
+      "posted_at": "2026-12-07T20:00:49+0000",
+      "instagram_url": "https://www.instagram.com/reel/DgqPL3dhA4x/",
+      "instagram_media_id": "18028019252713187"
     },
     {
       "id": "scout-1796365097446-3",
