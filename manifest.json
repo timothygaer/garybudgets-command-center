@@ -6856,7 +6856,7 @@
           "prompt_summary": "Close with the Gary Budgets call to action: follow @garyfilmbudgets for daily film industry news."
         }
       ],
-      "status": "approved",
+      "status": "posted",
       "has_images": true,
       "image_file_names": [
         "1.png",
@@ -6884,7 +6884,10 @@
       "skipped": false,
       "image_urls": [
         "https://garybudgets-command-center.vercel.app/reels/reel-netflix-cliff-booth.jpg"
-      ]
+      ],
+      "posted_at": "2026-12-08T20:00:50+0000",
+      "instagram_url": "https://www.instagram.com/reel/Dgsz-7npz_V/",
+      "instagram_media_id": "17895226797620618"
     },
     {
       "id": "scout-1796365097447-5",
