@@ -6382,7 +6382,7 @@
           "prompt_summary": "Close with the Gary Budgets call to action: follow @garyfilmbudgets for daily film industry news."
         }
       ],
-      "status": "approved",
+      "status": "posted",
       "has_images": true,
       "image_file_names": [
         "1.png",
@@ -6410,7 +6410,10 @@
       "skipped": false,
       "image_urls": [
         "https://garybudgets-command-center.vercel.app/reels/reel-florida-tax-watch.jpg"
-      ]
+      ],
+      "posted_at": "2026-12-08T02:01:07+0000",
+      "instagram_url": "https://www.instagram.com/reel/Dgq4a8wAL0h/",
+      "instagram_media_id": "18169619197489927"
     },
     {
       "id": "scout-1796365097446-2",
