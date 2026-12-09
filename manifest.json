@@ -6137,7 +6137,7 @@
           "prompt_summary": "Create ONE polished Instagram carousel slide, vertical 1080x1350, exact 4:5 aspect ratio, for Gary Budgets. Cinematic dark film-production editorial, strong hierarchy, large off-white typography, restrained deep red accents. Real photographic scene, asymmetric framing, Kodak 500T grain, practical light, shot on a 50mm lens. VISUAL SUBJECT: empty director chair beside violin case on a dark rehearsal stage, warm worklight in distance. Keep the photographic subject visible, text readable over dark negative space. Main text inside generous 85px margins. No slide numbers, counters, top metadata, logos, fake UI, extra words or slogans. No website except the exact URL if supplied below. Sentence-case bullets, bold all-caps headline. Do not draw an award trophy or imply this is an actual film still. Render ALL of the following exact text clearly, with no additions:\nEXACT TEXT:\nBUILD THE PLAN.\nNOT THE HYPE.\n\nSave this producer checklist.\nJoin the Gary Budgets beta waitlist.\ngarybudgets.com"
         }
       ],
-      "status": "approved",
+      "status": "posted",
       "has_images": true,
       "image_file_names": [
         "1.png",
@@ -6174,7 +6174,10 @@
       "reel_video_url": "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca.mp4",
       "reel_cover_url": "https://garybudgets-command-center.vercel.app/reels/reel-the-violinist-aaca-cover.jpg",
       "stuck": false,
-      "skipped": false
+      "skipped": false,
+      "posted_at": "2026-12-05T17:09:19+0000",
+      "instagram_url": "https://www.instagram.com/reel/Dgkx-mhqBXP/",
+      "instagram_media_id": "18174521563462181"
     },
     {
       "id": "scout-1796318746902-1-reel",
