@@ -6700,7 +6700,7 @@
           "prompt_summary": "Close with the Gary Budgets call to action: follow @garyfilmbudgets for daily film industry news."
         }
       ],
-      "status": "approved",
+      "status": "posted",
       "has_images": true,
       "image_file_names": [
         "1.png",
@@ -6728,7 +6728,10 @@
       "skipped": false,
       "image_urls": [
         "https://garybudgets-command-center.vercel.app/reels/reel-sundance-new-frontier.jpg"
-      ]
+      ],
+      "posted_at": "2026-12-09T02:00:46+0000",
+      "instagram_url": "https://www.instagram.com/reel/DgtdLcmS3AL/",
+      "instagram_media_id": "18117626453236676"
     },
     {
       "id": "scout-1796365097447-4",
