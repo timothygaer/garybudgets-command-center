@@ -5158,7 +5158,7 @@
           "prompt_summary": "Close with the Gary Budgets call to action: follow @garyfilmbudgets for daily film industry news."
         }
       ],
-      "status": "approved",
+      "status": "posted",
       "has_images": true,
       "image_file_names": [
         "1.png",
@@ -5186,7 +5186,10 @@
       "skipped": false,
       "approved_at": "2026-10-12T21:53:24.900Z",
       "rescheduled_at": "2026-12-04T00:20:04.268312-08:00",
-      "reschedule_reason": "Approved post was past scheduled time but not found on Instagram; moved to first available slot this week."
+      "reschedule_reason": "Approved post was past scheduled time but not found on Instagram; moved to first available slot this week.",
+      "posted_at": "2026-12-11T02:01:06+0000",
+      "instagram_url": "https://www.instagram.com/reel/DgymxgezNan/",
+      "instagram_media_id": "18148973377598139"
     },
     {
       "id": "scout-1791844872235-1",
