@@ -5016,11 +5016,16 @@
       "image_urls": [
         "https://garybudgets-command-center.vercel.app/reels/scout-1791597991718-2-cover.jpg"
       ],
-      "stuck": false,
+      "stuck": true,
       "skipped": false,
       "approved_at": "2026-10-12T21:53:46.752Z",
       "rescheduled_at": "2026-12-04T00:20:04.268312-08:00",
-      "reschedule_reason": "Approved post was past scheduled time but not found on Instagram; moved to first available slot this week."
+      "reschedule_reason": "Approved post was past scheduled time but not found on Instagram; moved to first available slot this week.",
+      "attempt_count": 1,
+      "last_error": "RuntimeError: publish failed: {\"error\": {\"message\": \"Service temporarily unavailable\", \"type\": \"IGApiException\", \"is_transient\": true, \"code\": 2, \"fbtrace_id\": \"AAzYbH_sDY-K461UqS-OklD\"}}",
+      "last_attempt_at": "2026-12-12T20:00:16.536416+00:00",
+      "next_attempt_at": "2026-12-12T20:15:16.536416+00:00",
+      "stuck_at": "2026-12-12T20:00:16.536416+00:00"
     },
     {
       "id": "scout-1791597991718-3",
