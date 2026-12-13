@@ -6030,14 +6030,15 @@
         "https://garybudgets-command-center.vercel.app/reels/scout-1791844892011-5-reel-cover.jpg"
       ],
       "approved_at": "2026-10-13T16:41:24.951Z",
-      "stuck": false,
+      "stuck": true,
       "skipped": false,
       "rescheduled_at": "2026-12-04T00:20:04.268312-08:00",
       "reschedule_reason": "Approved post was past scheduled time but not found on Instagram; moved to first available slot this week.",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "last_error": "RuntimeError: CADENCE_HOLD: max 2/day, min 4 hours, Mon-Sat and due today required",
-      "last_attempt_at": "2026-12-13T02:15:04.756070+00:00",
-      "next_attempt_at": "2026-12-13T03:15:04.756070+00:00"
+      "last_attempt_at": "2026-12-13T03:30:04.441008+00:00",
+      "next_attempt_at": "2026-12-13T04:30:04.441008+00:00",
+      "stuck_at": "2026-12-13T03:30:04.441008+00:00"
     },
     {
       "id": "scout-1791909791124-1-reel",
